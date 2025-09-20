@@ -22,6 +22,7 @@ export default {
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
+          glow: "hsl(var(--primary-glow))",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
@@ -47,6 +48,14 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        candy: {
+          orange: "hsl(var(--candy-orange))",
+          blue: "hsl(var(--candy-blue))",
+          yellow: "hsl(var(--candy-yellow))",
+          green: "hsl(var(--candy-green))",
+        },
+        chocolate: "hsl(var(--chocolate))",
+        caramel: "hsl(var(--caramel))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -62,6 +71,20 @@ export default {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      backgroundImage: {
+        'gradient-sweet': 'var(--gradient-sweet)',
+        'gradient-candy': 'var(--gradient-candy)',
+        'gradient-pastel': 'var(--gradient-pastel)',
+        'gradient-hero': 'var(--gradient-hero)',
+      },
+      boxShadow: {
+        'sweet': 'var(--shadow-sweet)',
+        'candy': 'var(--shadow-candy)',
+        'glow': 'var(--shadow-glow)',
+      },
+      transitionTimingFunction: {
+        'sweet': 'var(--transition-sweet)',
       },
       keyframes: {
         "accordion-down": {
