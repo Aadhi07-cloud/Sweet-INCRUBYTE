@@ -35,9 +35,9 @@ const Index = () => {
     const matchesSearch = sweet.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          sweet.description?.toLowerCase().includes(searchQuery.toLowerCase());
     
-    const matchesCategory = !categoryFilter || sweet.category === categoryFilter;
+    const matchesCategory = !categoryFilter || categoryFilter === "all" || sweet.category === categoryFilter;
     
-    const matchesPrice = !priceFilter || 
+    const matchesPrice = !priceFilter || priceFilter === "all" ||
       (priceFilter === "under-5" && sweet.price < 5) ||
       (priceFilter === "5-10" && sweet.price >= 5 && sweet.price <= 10) ||
       (priceFilter === "10-15" && sweet.price >= 10 && sweet.price <= 15) ||
@@ -91,7 +91,7 @@ const Index = () => {
               <SelectValue placeholder="All Categories" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">All Categories</SelectItem>
+              <SelectItem value="all">All Categories</SelectItem>
               {categories.map(category => (
                 <SelectItem key={category} value={category}>
                   {category}
@@ -104,20 +104,20 @@ const Index = () => {
               <SelectValue placeholder="All Prices" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">All Prices</SelectItem>
+              <SelectItem value="all">All Prices</SelectItem>
               <SelectItem value="under-5">Under $5</SelectItem>
               <SelectItem value="5-10">$5 - $10</SelectItem>
               <SelectItem value="10-15">$10 - $15</SelectItem>
               <SelectItem value="over-15">Over $15</SelectItem>
             </SelectContent>
           </Select>
-          {(searchQuery || categoryFilter || priceFilter) && (
+          {(searchQuery || (categoryFilter && categoryFilter !== "all") || (priceFilter && priceFilter !== "all")) && (
             <Button
               variant="outline"
               onClick={() => {
                 setSearchQuery("");
-                setCategoryFilter("");
-                setPriceFilter("");
+                setCategoryFilter("all");
+                setPriceFilter("all");
               }}
               className="border-primary/20"
             >
@@ -138,7 +138,7 @@ const Index = () => {
             <div className="text-6xl mb-4">🍭</div>
             <h3 className="text-xl font-semibold text-foreground mb-2">No sweets found</h3>
             <p className="text-muted-foreground">
-              {searchQuery || categoryFilter || priceFilter
+              {searchQuery || (categoryFilter && categoryFilter !== "all") || (priceFilter && priceFilter !== "all")
                 ? "Try adjusting your search or filters"
                 : "Check back soon for new treats!"}
             </p>
